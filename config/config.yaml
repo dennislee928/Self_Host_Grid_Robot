@@ -56,4 +56,23 @@ logging:
   output: stdout  # stdout, file
   file_path: logs/grid-trading.log
 
+arbitrage:
+  enabled: false  # 預設關閉，需手動啟用
+  min_spread_percentage: 0.5   # 最小價差 0.5%
+  min_profit_amount: 10.0      # 最小利潤 $10
+  max_position_size: 1000.0    # 最大倉位 $1000
+  max_slippage: 0.002          # 最大滑點 0.2%
+  check_interval_ms: 1000      # 檢查間隔 1 秒
+  max_daily_loss: -100.0       # 每日最大虧損 -$100
+  max_concurrent_trades: 3     # 最大並發交易數
+  enabled_exchanges:
+    - binance
+    - okx
+    - mexc
+    - bybit
+  enabled_symbols:
+    - BTC/USDT
+    - ETH/USDT
+    - SOL/USDT
+
 

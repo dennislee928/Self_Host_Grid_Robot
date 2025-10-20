@@ -13,6 +13,7 @@ type Config struct {
 	Strategies     StrategiesConfig     `mapstructure:"strategies"`
 	RiskManagement RiskManagementConfig `mapstructure:"risk_management"`
 	Logging        LoggingConfig        `mapstructure:"logging"`
+	Arbitrage      ArbitrageConfig      `mapstructure:"arbitrage"`
 }
 
 // DatabaseConfig 資料庫配置
@@ -125,6 +126,20 @@ type LoggingConfig struct {
 	Level    string `mapstructure:"level"`
 	Output   string `mapstructure:"output"`
 	FilePath string `mapstructure:"file_path"`
+}
+
+// ArbitrageConfig 套利配置
+type ArbitrageConfig struct {
+	Enabled             bool     `mapstructure:"enabled"`
+	MinSpreadPercentage float64  `mapstructure:"min_spread_percentage"`
+	MinProfitAmount     float64  `mapstructure:"min_profit_amount"`
+	MaxPositionSize     float64  `mapstructure:"max_position_size"`
+	MaxSlippage         float64  `mapstructure:"max_slippage"`
+	CheckIntervalMs     int      `mapstructure:"check_interval_ms"`
+	MaxDailyLoss        float64  `mapstructure:"max_daily_loss"`
+	MaxConcurrentTrades int      `mapstructure:"max_concurrent_trades"`
+	EnabledExchanges    []string `mapstructure:"enabled_exchanges"`
+	EnabledSymbols      []string `mapstructure:"enabled_symbols"`
 }
 
 // Load 載入配置檔案
