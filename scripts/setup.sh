@@ -63,3 +63,4 @@ echo "查看日誌: docker-compose logs -f trader"
 echo "停止服務: docker-compose down"
 echo ""
 
+

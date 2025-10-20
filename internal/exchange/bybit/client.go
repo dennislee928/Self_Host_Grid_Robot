@@ -144,7 +144,6 @@ func (c *Client) CreateLimitOrder(symbol, side string, amount, price float64) (*
 	}
 
 	bodyBytes, _ := json.Marshal(bodyMap)
-	params := string(bodyBytes) + timestamp + recvWindow
 
 	var response struct {
 		RetCode int    `json:"retCode"`

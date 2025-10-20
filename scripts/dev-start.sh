@@ -33,3 +33,4 @@ make migrate-up || true
 echo "🎯 啟動應用程式..."
 go run ./cmd/trader
 
+

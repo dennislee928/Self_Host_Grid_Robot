@@ -469,3 +469,4 @@ func mapOrderType(orderType string) string {
 
 var _ exchange.Exchange = (*Client)(nil) // 確保實作了 Exchange 介面
 
+

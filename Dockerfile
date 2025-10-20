@@ -47,3 +47,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 # 執行應用程式
 CMD ["./trader"]
 
+

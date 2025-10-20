@@ -26,9 +26,16 @@ type DatabaseConfig struct {
 
 // ExchangesConfig 交易所配置
 type ExchangesConfig struct {
-	Binance BinanceConfig `mapstructure:"binance"`
-	OKX     OKXConfig     `mapstructure:"okx"`
-	Bitget  BitgetConfig  `mapstructure:"bitget"`
+	Binance  BinanceConfig  `mapstructure:"binance"`
+	OKX      OKXConfig      `mapstructure:"okx"`
+	MEXC     MEXCConfig     `mapstructure:"mexc"`
+	Bybit    BybitConfig    `mapstructure:"bybit"`
+	KuCoin   KuCoinConfig   `mapstructure:"kucoin"`
+	GateIO   GateIOConfig   `mapstructure:"gateio"`
+	Bitget   BitgetConfig   `mapstructure:"bitget"`
+	BingX    BingXConfig    `mapstructure:"bingx"`
+	WhiteBit WhiteBitConfig `mapstructure:"whitebit"`
+	Kraken   KrakenConfig   `mapstructure:"kraken"`
 }
 
 // BinanceConfig Binance 配置
@@ -43,9 +50,52 @@ type OKXConfig struct {
 	Testnet bool `mapstructure:"testnet"`
 }
 
+// MEXCConfig MEXC 配置
+type MEXCConfig struct {
+	Enabled bool `mapstructure:"enabled"`
+	Testnet bool `mapstructure:"testnet"`
+}
+
+// BybitConfig Bybit 配置
+type BybitConfig struct {
+	Enabled bool `mapstructure:"enabled"`
+	Testnet bool `mapstructure:"testnet"`
+}
+
+// KuCoinConfig KuCoin 配置
+type KuCoinConfig struct {
+	Enabled bool `mapstructure:"enabled"`
+	Testnet bool `mapstructure:"testnet"`
+}
+
+// GateIOConfig Gate.io 配置
+type GateIOConfig struct {
+	Enabled bool `mapstructure:"enabled"`
+	Testnet bool `mapstructure:"testnet"`
+}
+
 // BitgetConfig Bitget 配置
 type BitgetConfig struct {
 	Enabled bool `mapstructure:"enabled"`
+	Testnet bool `mapstructure:"testnet"`
+}
+
+// BingXConfig BingX 配置
+type BingXConfig struct {
+	Enabled bool `mapstructure:"enabled"`
+	Testnet bool `mapstructure:"testnet"`
+}
+
+// WhiteBitConfig WhiteBit 配置
+type WhiteBitConfig struct {
+	Enabled bool `mapstructure:"enabled"`
+	Testnet bool `mapstructure:"testnet"`
+}
+
+// KrakenConfig Kraken 配置
+type KrakenConfig struct {
+	Enabled bool `mapstructure:"enabled"`
+	Testnet bool `mapstructure:"testnet"`
 }
 
 // StrategiesConfig 策略配置
@@ -111,4 +161,5 @@ func (c *DatabaseConfig) GetDSN(password string) string {
 		c.SSLMode,
 	)
 }
+
 

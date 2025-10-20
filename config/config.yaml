@@ -12,8 +12,30 @@ exchanges:
   okx:
     enabled: true
     testnet: false
+  mexc:
+    enabled: false
+    testnet: false  # 無官方測試網，0% maker 手續費
+  bybit:
+    enabled: false
+    testnet: true  # 支援測試網
+  kucoin:
+    enabled: false
+    testnet: true  # 支援測試網
+  gateio:
+    enabled: false
+    testnet: false  # 無官方測試網
   bitget:
     enabled: false
+    testnet: true  # 支援測試網
+  bingx:
+    enabled: false
+    testnet: true  # 支援測試網
+  whitebit:
+    enabled: false
+    testnet: false  # 無官方測試網
+  kraken:
+    enabled: false
+    testnet: false  # 無官方測試網
 
 strategies:
   default:
@@ -33,4 +55,5 @@ logging:
   level: info  # debug, info, warn, error
   output: stdout  # stdout, file
   file_path: logs/grid-trading.log
+
 
