@@ -1,0 +1,36 @@
+database:
+  host: localhost
+  port: 5432
+  name: grid_trading
+  user: trader
+  ssl_mode: disable
+
+exchanges:
+  binance:
+    enabled: true
+    testnet: true  # 初期使用測試網，生產環境設為 false
+  okx:
+    enabled: true
+    testnet: false
+  bitget:
+    enabled: false
+
+strategies:
+  default:
+    grid_type: geometric  # arithmetic, geometric, dynamic
+    grid_count: 20
+    stop_loss: -0.05       # -5%
+    take_profit: 0.15      # 15%
+    max_daily_loss: -0.03  # -3%
+    recenter_threshold: 0.10  # 10% 偏離中心重新調整
+
+risk_management:
+  safety_margin: 0.05  # 5% 安全邊際
+  max_retries: 3
+  retry_backoff_ms: 1000
+
+logging:
+  level: info  # debug, info, warn, error
+  output: stdout  # stdout, file
+  file_path: logs/grid-trading.log
+

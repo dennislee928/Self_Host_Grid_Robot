@@ -1,9 +1,7 @@
 package bitget
 
 import (
-	"context"
 	"fmt"
-	"time"
 
 	"github.com/dennislee/grid-trading-bot/internal/exchange"
 	"go.uber.org/zap"

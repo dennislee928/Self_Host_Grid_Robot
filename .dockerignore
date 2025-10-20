@@ -1,0 +1,45 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+LICENSE
+*.md
+
+# Environment
+.env
+env.example
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Test files
+*_test.go
+coverage.txt
+coverage.html
+
+# Build artifacts
+bin/
+*.exe
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# CI/CD
+.github/
+.trunk/
+
+# Temporary files
+tmp/
+temp/
+

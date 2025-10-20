@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/dennislee/grid-trading-bot/internal/exchange"
@@ -370,11 +371,8 @@ func (c *Client) signedRequest(ctx context.Context, method, endpoint, body strin
 	var req *http.Request
 	var err error
 
-	if method == http.MethodPost {
-		req, err = http.NewRequestWithContext(ctx, method, fullURL, io.NopCloser(json.NewDecoder(nil)))
-		if body != "" {
-			req.Body = io.NopCloser(json.NewDecoder(nil))
-		}
+	if method == http.MethodPost && body != "" {
+		req, err = http.NewRequestWithContext(ctx, method, fullURL, strings.NewReader(body))
 	} else {
 		req, err = http.NewRequestWithContext(ctx, method, fullURL, nil)
 	}

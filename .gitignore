@@ -1,0 +1,49 @@
+# 環境變數
+.env
+
+# 編譯產出
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+trader
+
+# 測試覆蓋率
+*.out
+coverage.txt
+coverage.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日誌檔案
+logs/
+*.log
+
+# 資料庫檔案
+*.db
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/
+go.work
+go.work.sum
+
+# Docker
+.docker/
+
+# 臨時檔案
+tmp/
+temp/
+*.tmp
+
